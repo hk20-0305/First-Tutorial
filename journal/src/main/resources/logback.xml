@@ -1,0 +1,61 @@
+<configuration>
+    <!-- Logback main configuration -->
+
+    <appender name="myConsoleAppender"
+              class="ch.qos.logback.core.ConsoleAppender">
+        <!-- Prints logs to the console -->
+
+        <encoder>
+            <!-- Formats log message before printing -->
+
+            <pattern>
+                %d{yy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg %n
+            </pattern>
+            <!-- Prints: date time | thread | level | class | message -->
+        </encoder>
+    </appender>
+
+    <appender name="myFileAppender"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- Writes logs to a file -->
+
+        <file>journalApp.log</file>
+        <!-- Current active log file -->
+
+        <rollingPolicy
+                class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- Creates new log files based on time + size -->
+
+            <fileNamePattern>
+                journalApp-%d{yy-MM-dd_HH-mm}.%i.log
+            </fileNamePattern>
+            <!-- Log file naming format -->
+
+            <maxFileSize>10MB</maxFileSize>
+            <!-- Creates new file when size exceeds 10MB -->
+
+            <maxHistory>10</maxHistory>
+            <!-- Keeps logs for last 10 time periods -->
+        </rollingPolicy>
+
+        <encoder>
+            <!-- Formats file log messages -->
+
+            <pattern>
+                %d{yy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg %n
+            </pattern>
+            <!-- Same log format as console -->
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <!-- Logs INFO and above for entire application -->
+
+        <appender-ref ref="myConsoleAppender"/>
+        <!-- Sends logs to console -->
+
+        <appender-ref ref="myFileAppender"/>
+        <!-- Sends logs to file -->
+    </root>
+
+</configuration>

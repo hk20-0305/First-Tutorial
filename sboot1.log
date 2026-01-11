@@ -1,0 +1,142 @@
+🔹 STEP 2: Repository Layer (VERY IMPORTANT)
+❓ What is Repository Layer?
+
+👉 Repository layer is used to talk to MongoDB directly
+👉 It does CRUD operations (Create, Read, Update, Delete)
+👉 You do NOT write SQL here
+
+Spring Data MongoDB does everything for you.
+
+1️⃣ UserRepo – Why & How
+Code
+public interface UserRepo extends MongoRepository<User, String> {
+    Optional<User> findByUsername(String username);
+}
+
+🔍 Explanation (Line by Line)
+MongoRepository<User, String>
+
+User → Entity (Document)
+
+String → type of _id field
+
+✔ This automatically gives you:
+
+save()
+
+findById()
+
+findAll()
+
+deleteById()
+
+findByUsername(String username)
+
+Spring creates the query automatically
+
+No method body needed
+
+👉 MongoDB query created internally:
+
+{ "username": "harish" }
+
+
+📌 Used when:
+
+Login
+
+Finding a user before adding journal
+
+Checking user exists
+
+2️⃣ JournalEntryRepo – MOST IMPORTANT FOR RELATION
+Code
+public interface JournalEntryRepo 
+        extends MongoRepository<JournalEntry, String> {
+
+    List<JournalEntry> findByUserId(String userId);
+}
+
+🔍 Why findByUserId is REQUIRED
+
+Because:
+
+MongoDB has NO joins
+
+You stored userId inside JournalEntry
+
+private String userId;
+
+
+So this method fetches:
+👉 All journals of ONE user
+
+🔁 What Spring Does Internally
+
+Method name:
+
+findByUserId
+
+
+Spring reads it as:
+
+SELECT * FROM journal_entries WHERE userId = ?
+
+
+MongoDB query:
+
+{ "userId": "u1" }
+
+
+✔ Simple
+✔ Fast
+✔ Industry standard
+
+3️⃣ Why We DON’T Use @DBRef Here
+
+❌ Wrong approach:
+
+@DBRef
+private User user;
+
+
+❌ Problems:
+
+Extra DB calls
+
+Slow performance
+
+Lazy loading issues
+
+✅ Correct approach:
+
+private String userId;
+
+
+✔ Faster
+✔ Easier
+✔ Recommended by MongoDB team
+
+4️⃣ Flow Using Repository Layer (REAL FLOW)
+When creating a journal:
+
+journalEntryRepo.save(entry)
+
+userRepo.findById(userId)
+
+userRepo.save(user)
+
+👉 Repositories act as bridge between:
+
+Controller → Service → MongoDB
+
+5️⃣ Exam / Viva Ready Explanation
+
+🟢 UserRepo
+Used to manage users and fetch user data using username or ID.
+
+🟢 JournalEntryRepo
+Used to store and fetch journal entries and retrieve all journals of a specific user using userId.
+
+🟢 Why repository layer is needed?
+To separate database logic from business logic and avoid writing MongoDB queries manually.

@@ -1,0 +1,53 @@
+server:
+  port: 8081
+
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/journaldb
+      auto-index-creation: true
+
+  mail:
+    host:  smtp.gmail.com
+    post:  587
+    username:  email@gmail.com
+    password:  xxxx xxxx xxxx xxxx
+    properties:
+      mail:
+        smtp:
+          auth:  true
+          starttls:
+            enable:  true
+  kafka:
+    listener:
+          auto-startup: false
+
+
+#  kafka:
+#    bootstrap-servers: ${KAFKA_SERVERS}
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#    consumer:
+#      group-id: weekly-sentiment-group
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring:
+#          json:
+#            trusted:
+#              packages:
+
+
+#            redis:
+#              data:
+#                host: ${REDIS_HOST}
+#                port: 15641
+#                password: ${REDIS_PASSWORD}
+#
+#Whather:
+#  api:
+#    key:  xxxxxxxxxxxxxxxxxxxxx;
+
+
